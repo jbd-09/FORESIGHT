@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#f6f7fb" />
+<title>Foresight — Your past predictions, remembered.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;650;700;750&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+ --bg:#f5f6fa;--surface:#fff;--surface-2:#f8f9fc;--text:#182033;--muted:#667085;--subtle:#98a2b3;
+ --line:#e6e9f0;--accent:#5557d9;--accent-2:#7778ed;--accent-soft:#eeeeff;--accent-ink:#4143b7;
+ --raw:#8a94a6;--raw-soft:#f0f2f6;--amber:#a96812;--amber-soft:#fff5e5;--green:#16845b;--green-soft:#e8f7f0;
+ --danger:#c04444;--danger-soft:#fff0f0;--shadow:0 8px 28px rgba(23,32,56,.045);--radius:14px;
+ --mono:"DM Mono",ui-monospace,SFMono-Regular,monospace;--sans:Inter,ui-sans-serif,system-ui,sans-serif;
+}
+[data-theme="dark"]{
+ --bg:#10131c;--surface:#171c28;--surface-2:#1d2331;--text:#eef1fa;--muted:#a5aec0;--subtle:#778196;
+ --line:#2b3344;--accent:#9293ff;--accent-2:#aaaaff;--accent-soft:#292a50;--accent-ink:#c4c4ff;
+ --raw:#9aa4b6;--raw-soft:#252c3a;--amber:#f0b75c;--amber-soft:#382b19;--green:#62c99b;--green-soft:#18382c;
+ --danger:#ff8585;--danger-soft:#3a2025;--shadow:0 8px 28px rgba(0,0,0,.18);
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 65%,transparent);outline-offset:2px}
+.app{max-width:1500px;margin:auto;padding:0 32px 48px}
+.topbar{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:20px}
+.brand{display:flex;align-items:center;gap:12px;min-width:220px}.logo{width:36px;height:36px;border-radius:11px;background:var(--accent);display:grid;place-items:center;color:#fff;font-weight:750;font-size:18px;box-shadow:0 5px 14px color-mix(in srgb,var(--accent) 25%,transparent)}
+.brand-name{font-size:17px;font-weight:750;letter-spacing:-.5px}.tagline{font-size:11px;color:var(--muted);margin-top:1px}
+.top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:9px;padding:9px 13px;font-size:12px;font-weight:650;transition:.18s ease;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.btn:hover{border-color:var(--subtle);transform:translateY(-1px)}.btn.primary{background:var(--accent);border-color:var(--accent);color:white}.btn.primary:hover{filter:brightness(1.06)}.btn.ghost{background:transparent}.btn.small{padding:7px 10px;font-size:11px}.btn.danger{color:var(--danger)}
+.memory-control{display:flex;align-items:center;gap:9px;padding:7px 11px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.memory-label{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--muted)}.memory-state{font-size:11px;font-weight:700;color:var(--accent-ink)}
+.switch{width:38px;height:22px;border:0;border-radius:20px;background:var(--raw);padding:3px;position:relative;transition:.2s}.switch:after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px #0003}.switch[aria-checked="true"]{background:var(--accent)}.switch[aria-checked="true"]:after{transform:translateX(16px)}
+.switch.pulse{animation:pulse 1.2s ease}@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 38%,transparent)}70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.page-intro{display:flex;justify-content:space-between;align-items:end;padding:27px 0 20px;gap:20px}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--accent-ink);font-weight:750}.page-intro h1{font-size:25px;letter-spacing:-1px;margin:4px 0 3px}.page-intro p{margin:0;color:var(--muted);font-size:12px}.demo-badge{font-size:10px;border:1px solid var(--line);border-radius:20px;padding:6px 10px;color:var(--muted);background:var(--surface)}
+.workspace{display:grid;grid-template-columns:minmax(260px, .82fr) minmax(420px,1.48fr) minmax(280px,.95fr);gap:16px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+.card-head{padding:17px 18px 13px;display:flex;justify-content:space-between;align-items:center;gap:12px}.card-title{font-size:13px;font-weight:750;letter-spacing:-.2px}.card-sub{font-size:11px;color:var(--muted);margin-top:3px}.card-body{padding:0 18px 18px}
+.form-card{position:sticky;top:16px}.field{margin:0 0 14px}.field label{display:flex;justify-content:space-between;gap:8px;font-size:11px;font-weight:650;margin-bottom:6px}.field label span{color:var(--muted);font-weight:500}
+input,select,textarea{width:100%;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:10px 11px;font-size:12px;transition:border .15s}input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}textarea{min-height:76px;resize:vertical}
+input::placeholder,textarea::placeholder{color:var(--subtle)}.hint{font-size:10px;color:var(--muted);margin-top:5px}.error{font-size:10px;color:var(--danger);margin-top:5px;min-height:14px}
+.range-row{display:flex;align-items:center;gap:10px}.range-row input{padding:0;accent-color:var(--accent)}.range-value{font-family:var(--mono);font-size:12px;font-weight:500;min-width:38px;text-align:right}
+.forecast-btn{width:100%;padding:11px;margin-top:2px}.form-foot{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:10px;margin-top:11px}.dot{width:6px;height:6px;background:var(--green);border-radius:50%}
+.hero{overflow:hidden;border-color:color-mix(in srgb,var(--accent) 22%,var(--line))}.hero-top{padding:18px 20px 0;display:flex;justify-content:space-between;align-items:center}.hero-kicker{font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:750;color:var(--accent-ink)}.live-pill{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:20px;padding:5px 8px;font-size:9px;color:var(--muted)}.live-dot{width:6px;height:6px;border-radius:50%;background:var(--green)}
+.hero-main{padding:20px 20px 17px}.comparison{display:grid;grid-template-columns:1fr 32px 1fr;align-items:center;gap:8px}.compare-label{font-size:10px;color:var(--muted);font-weight:650}.compare-number{font-family:var(--mono);font-size:clamp(34px,3.3vw,48px);letter-spacing:-2px;line-height:1.12;margin:8px 0 3px}.compare-number.raw{color:var(--raw)}.compare-number.adjusted{color:var(--accent-ink)}.compare-unit{font-size:11px;color:var(--muted)}.compare-arrow{color:var(--subtle);font-size:19px;text-align:center}.memory-context{margin-top:20px;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2)}
+.context-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.context-label{font-size:10px;color:var(--muted);font-weight:650}.delta{font-size:10px;color:var(--accent-ink);font-weight:750;background:var(--accent-soft);border-radius:20px;padding:4px 8px}
+.timeline{height:9px;border-radius:10px;background:var(--raw-soft);position:relative;margin:0 5px 8px}.timeline-fill{height:100%;width:50%;background:linear-gradient(90deg,var(--raw),var(--accent));border-radius:10px;transition:width 1s ease}.marker{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;border:2px solid var(--surface);transform:translate(-50%,-50%);box-shadow:0 0 0 1px var(--raw);background:var(--raw);transition:left 1s cubic-bezier(.2,.8,.2,1)}.marker.adjusted{background:var(--accent);box-shadow:0 0 0 1px var(--accent)}.timeline-legend{display:flex;justify-content:space-between;font-size:9px;color:var(--muted)}.blindspot{font-size:10px;color:var(--accent-ink);text-align:center;margin-top:10px;font-weight:650}
+.confidence{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}.confidence-box{background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:10px 11px}.confidence-box .small-label{font-size:9px;color:var(--muted)}.confidence-box strong{display:block;font-family:var(--mono);font-size:20px;margin-top:3px}.confidence-box strong.warn{color:var(--amber)}
+.explanation{margin-top:13px;padding:12px 13px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 8px 8px 0;font-size:11px;line-height:1.65;color:var(--text)}
+.receipts{border-top:1px solid var(--line);padding:14px 20px 17px}.receipts-toggle{width:100%;display:flex;justify-content:space-between;align-items:center;border:0;background:none;color:var(--text);padding:0;text-align:left}.receipts-title{font-size:11px;font-weight:750}.receipts-meta{font-size:10px;color:var(--muted);margin-top:3px}.chevron{color:var(--muted);transition:transform .2s}.receipts.open .chevron{transform:rotate(180deg)}.receipt-list{display:grid;gap:7px;margin-top:12px}.receipt{border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:var(--surface-2);display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center}.receipt-task{font-size:10px;font-weight:650}.receipt-date{font-size:9px;color:var(--muted);margin-top:2px}.receipt-values{font-family:var(--mono);font-size:10px;text-align:right}.receipt-values b{color:var(--accent-ink)}.receipt-values span{color:var(--muted)}
+.memory-off{background:var(--raw-soft);border:1px solid var(--line);border-radius:9px;padding:13px;font-size:11px;color:var(--muted);margin-top:15px}.memory-off strong{display:block;color:var(--text);margin-bottom:3px}
+.insights-col{display:grid;gap:16px}.tabs{display:flex;gap:3px;padding:0 16px 12px;border-bottom:1px solid var(--line)}.tab{border:0;background:transparent;color:var(--muted);padding:7px 9px;border-radius:7px;font-size:10px;font-weight:650}.tab[aria-selected="true"]{background:var(--accent-soft);color:var(--accent-ink)}
+.panel{padding:15px 17px 17px}.panel[hidden]{display:none}.stat-row{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-bottom:13px}.stat-title{font-size:10px;color:var(--muted)}.stat-value{font-family:var(--mono);font-size:22px;letter-spacing:-.6px;margin-top:2px}.stat-change{font-size:10px;color:var(--green);font-weight:700}.chart-wrap{height:175px;position:relative}.chart-caption{font-size:9px;color:var(--muted);margin-top:8px}
+.pattern-list{display:grid;gap:8px}.pattern{padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface-2);display:flex;gap:10px;align-items:flex-start}.pattern-icon{width:25px;height:25px;border-radius:7px;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;flex:none;font-size:12px}.pattern p{font-size:10px;margin:1px 0 0;line-height:1.55}.pattern strong{font-weight:750}
+.history-card{margin-top:16px}.history-head{padding:16px 18px 12px;display:flex;justify-content:space-between;align-items:center}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:left;padding:10px 12px;border-top:1px solid var(--line);font-size:10px}th{color:var(--muted);font-weight:650;background:var(--surface-2);font-size:9px;text-transform:uppercase;letter-spacing:.06em}td:first-child,th:first-child{padding-left:18px}.task-name{font-weight:650;color:var(--text)}.type-tag{padding:3px 6px;border-radius:5px;background:var(--surface-2);color:var(--muted);font-size:9px}.status{font-size:9px;font-weight:700}.status.done{color:var(--green)}.status.pending{color:var(--amber)}.link-btn{border:0;background:none;color:var(--accent-ink);font-size:10px;font-weight:700;padding:4px}.empty{padding:24px;text-align:center;color:var(--muted);font-size:11px}.empty strong{display:block;color:var(--text);font-size:12px;margin-bottom:4px}
+.skeleton{background:linear-gradient(90deg,var(--surface-2) 25%,var(--line) 45%,var(--surface-2) 65%);background-size:200% 100%;animation:shimmer 1.4s infinite;border-radius:7px}@keyframes shimmer{to{background-position:-200% 0}}.skeleton-line{height:12px;margin:9px 0}.error-box{border:1px solid color-mix(in srgb,var(--danger) 30%,var(--line));background:var(--danger-soft);padding:12px;border-radius:9px;font-size:11px;color:var(--danger)}
+.toast{position:fixed;right:24px;bottom:24px;background:var(--text);color:var(--surface);padding:12px 16px;border-radius:10px;box-shadow:var(--shadow);font-size:12px;z-index:20;opacity:0;transform:translateY(10px);pointer-events:none;transition:.25s}.toast.show{opacity:1;transform:translateY(0)}
+.modal-backdrop{position:fixed;inset:0;background:#10152580;display:none;place-items:center;padding:20px;z-index:30}.modal-backdrop.show{display:grid}.modal{width:min(100%,390px);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 20px 60px #0003}.modal h2{font-size:16px;margin:0 0 5px}.modal p{font-size:11px;color:var(--muted);margin:0 0 16px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.footer{display:flex;justify-content:space-between;gap:12px;padding:22px 2px;color:var(--subtle);font-size:10px}
+@media(max-width:1120px){.workspace{grid-template-columns:minmax(250px,.8fr) minmax(400px,1.3fr)}.insights-col{grid-column:1/-1;grid-template-columns:1fr 1fr}.form-card{position:static}}
+@media(max-width:760px){.app{padding:0 14px 32px}.topbar{height:auto;min-height:72px;padding:12px 0;align-items:flex-start}.brand{min-width:0}.tagline{display:none}.top-actions{justify-content:flex-end;gap:6px}.top-actions .btn{padding:8px;font-size:10px}.memory-control{padding:6px 8px}.memory-label{display:none}.page-intro{padding:22px 0 16px}.page-intro h1{font-size:21px}.workspace{grid-template-columns:1fr}.insights-col{grid-column:auto;grid-template-columns:1fr}.form-card{order:1}.hero{order:2}.insights-col{order:3}.compare-number{font-size:39px}.history-card{margin-top:14px}.footer{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+ <div class="brand"><div class="logo" aria-hidden="true">F</div><div><div class="brand-name">foresight</div><div class="tagline">Your past predictions, remembered.</div></div></div>
+ <div class="top-actions">
+  <div class="memory-control"><span class="memory-label">MEMORY</span><span class="memory-state" id="memoryText">ON</span><button class="switch" id="memorySwitch" role="switch" aria-checked="true" aria-label="Turn memory off"></button></div>
+  <button class="btn" id="themeBtn" aria-label="Toggle colour theme">◐ <span class="theme-word">Theme</span></button>
+  <button class="btn" id="seedBtn">↻ Load demo data</button>
+  <button class="btn ghost danger" id="resetBtn">Reset</button>
+ </div>
+</header>
+<div class="page-intro"><div><div class="eyebrow">Decision intelligence / Workspace</div><h1>Forecast with context.</h1><p>Every outcome teaches Foresight how you make decisions.</p></div><div class="demo-badge">● Demo workspace · Synthetic data</div></div>
+
+<main>
+<div class="workspace">
+ <section class="card form-card" aria-labelledby="formTitle">
+  <div class="card-head"><div><div class="card-title" id="formTitle">Make a prediction</div><div class="card-sub">Start with your best estimate.</div></div><span class="eyebrow">01 / INPUT</span></div>
+  <div class="card-body">
+   <form id="forecastForm" novalidate>
+    <div class="field"><label for="task">What are you estimating?</label><input id="task" name="task" placeholder="e.g. Vendor API integration" required maxlength="180"><div class="error" id="taskError"></div></div>
+    <div class="field"><label for="taskType">Work category</label><select id="taskType"><option value="vendor-dependent">Vendor-dependent</option><option value="internal">Internal</option><option value="legal/compliance">Legal / compliance</option><option value="sales deal">Sales deal</option><option value="incident">Incident</option></select></div>
+    <div class="field"><label for="estimate">Your estimate <span>Calendar days</span></label><input id="estimate" type="number" min="0.1" max="3650" step="0.1" value="14" required><div class="error" id="estimateError"></div></div>
+    <div class="field"><label for="confidence">How confident are you?</label><div class="range-row"><input id="confidence" type="range" min="50" max="100" step="1" value="85"><output class="range-value" id="confidenceValue">85%</output></div><div class="hint">How likely is your estimate to be right?</div></div>
+    <div class="field"><label for="reasoning">What are you assuming? <span>Optional</span></label><textarea id="reasoning" placeholder="e.g. Vendor has confirmed API access and documentation is ready."></textarea></div>
+    <button class="btn primary forecast-btn" id="forecastBtn" type="submit">Forecast <span aria-hidden="true">→</span></button>
+    <div class="form-foot"><span class="dot"></span> Your predictions stay in this demo workspace.</div>
+   </form>
+  </div>
+ </section>
+
+ <section class="card hero" aria-labelledby="resultTitle" aria-live="polite">
+  <div class="hero-top"><div class="hero-kicker" id="resultTitle">02 / Your forecast</div><div class="live-pill"><span class="live-dot"></span><span id="resultStatus">Ready for a prediction</span></div></div>
+  <div class="hero-main" id="resultContent">
+   <div class="empty"><strong>Your next decision starts here.</strong>Enter an estimate and forecast to see what your history reveals.</div>
+  </div>
+  <div class="receipts" id="receiptsSection">
+   <button class="receipts-toggle" id="receiptsToggle" aria-expanded="false" aria-controls="receiptList"><span><span class="receipts-title">Memory receipts</span><span class="receipts-meta" id="receiptMeta">Past evidence will appear here after your forecast.</span></span><span class="chevron">⌄</span></button>
+   <div class="receipt-list" id="receiptList" hidden></div>
+  </div>
+ </section>
+
+ <section class="insights-col">
+  <div class="card">
+   <div class="card-head"><div><div class="card-title">Your calibration</div><div class="card-sub">How confidence compares with outcomes.</div></div><span class="eyebrow">03 / SIGNAL</span></div>
+   <div class="tabs" role="tablist" aria-label="Insight views">
+    <button class="tab" role="tab" aria-selected="true" data-tab="calibration">Calibration</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="learning">Learning curve</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="patterns">Patterns</button>
+   </div>
+   <div class="panel" id="calibrationPanel" role="tabpanel">
+    <div class="stat-row"><div><div class="stat-title">Forecast error · raw → corrected</div><div class="stat-value" id="errorStat">47% <span style="color:var(--subtle);font-size:14px">→</span> 12%</div></div><div class="stat-change" id="errorChange">−35 pts</div></div>
+    <div class="chart-wrap"><canvas id="calibrationChart" aria-label="Calibration chart comparing stated confidence and actual hit rate"></canvas></div>
+    <div class="chart-caption">A perfectly calibrated forecast sits on the diagonal.</div>
+   </div>
+   <div class="panel" id="learningPanel" role="tabpanel" hidden>
+    <div class="stat-row"><div><div class="stat-title">Average forecast error</div><div class="stat-value" id="learningStat">Improving</div></div><div class="stat-change">As evidence grows</div></div>
+    <div class="chart-wrap"><canvas id="learningChart" aria-label="Forecast error as more predictions are remembered"></canvas></div>
+    <div class="chart-caption">Same evaluation cases, with progressively more history available.</div>
+   </div>
+   <div class="panel" id="patternsPanel" role="tabpanel" hidden>
+    <div class="stat-row"><div><div class="stat-title">Personal patterns</div><div class="stat-value" id="patternCount">3 signals</div></div><div class="stat-change">From memory</div></div>
+    <div class="pattern-list" id="patternList"><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line"></div></div>
+   </div>
+  </div>
+ </section>
+</div>
+
+<section class="card history-card">
+ <div class="history-head"><div><div class="card-title">Prediction history</div><div class="card-sub">Close the loop. Every outcome improves the next forecast.</div></div><button class="btn small" id="refreshBtn">Refresh ↻</button></div>
+ <div class="table-wrap"><table><thead><tr><th>Prediction</th><th>Category</th><th>Estimate</th><th>Actual</th><th>Status</th><th></th></tr></thead><tbody id="historyBody"><tr><td colspan="6"><div class="empty"><strong>No predictions yet</strong>Load demo data or make your first forecast.</div></td></tr></tbody></table></div>
+</section>
+</main>
+<footer class="footer"><span>FORESIGHT · Personal forecast calibration</span><span>Illustrative demo data · Not a guarantee of future outcomes</span></footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal-backdrop" id="outcomeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal"><h2 id="modalTitle">Log the outcome</h2><p id="modalTask">What actually happened?</p><label class="field" for="actualDays"><span style="display:block;font-size:11px;font-weight:650;margin-bottom:6px">Actual duration (days)</span><input id="actualDays" type="number" min="0.1" step="0.1" placeholder="e.g. 28"></label><div class="error" id="actualError"></div><div class="modal-actions"><button class="btn" id="cancelModal">Cancel</button><button class="btn primary" id="saveOutcome">Save outcome</button></div></div>
+</div>
+
+<script>
+/* Change this one constant when the backend is ready. */
+const API_BASE_URL = "http://localhost:8000";
+const USE_MOCK = true;
+
+const $ = (id) => document.getElementById(id);
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let memoryOn = true, currentPrediction = null, selectedOutcomeId = null;
+let calibrationChart = null, learningChart = null, history = [], calibration = null, patterns = [];
+let toastTimer = null;
+
+const demoReceipts = [
+ {task:"Payments gateway certification",estimate_days:10,actual_days:21,date:"2026-11-18"},
+ {task:"Northstar vendor API integration",estimate_days:14,actual_days:29,date:"2026-11-12"},
+ {task:"Warehouse data connector",estimate_days:12,actual_days:25,date:"2026-10-29"},
+ {task:"Acme SSO implementation",estimate_days:8,actual_days:17,date:"2026-10-17"},
+ {task:"Cloud billing migration",estimate_days:15,actual_days:30,date:"2026-10-03"},
+ {task:"Partner webhook rollout",estimate_days:9,actual_days:19,date:"2026-09-21"}
+];
+const demoHistory = [
+ {prediction_id:"p-101",task:"Northstar vendor API integration",task_type:"vendor-dependent",estimate_days:14,actual_days:29,date:"2026-11-12"},
+ {prediction_id:"p-102",task:"Internal dashboard refresh",task_type:"internal",estimate_days:8,actual_days:9,date:"2026-11-08"},
+ {prediction_id:"p-103",task:"Payments gateway certification",task_type:"vendor-dependent",estimate_days:10,actual_days:21,date:"2026-11-18"},
+ {prediction_id:"p-104",task:"SOC 2 evidence review",task_type:"legal/compliance",estimate_days:12,actual_days:null,date:"2026-12-04"},
+ {prediction_id:"p-105",task:"Warehouse data connector",task_type:"vendor-dependent",estimate_days:12,actual_days:25,date:"2026-10-29"},
+ {prediction_id:"p-106",task:"Q4 enterprise renewal",task_type:"sales deal",estimate_days:20,actual_days:null,date:"2026-12-09"}
+];
+const demoCalibration = {buckets:[{stated:50,actual:48},{stated:60,actual:54},{stated:70,actual:58},{stated:80,actual:53},{stated:85,actual:52},{stated:95,actual:71}],raw_error:47,corrected_error:12,learning_curve:[{n:5,raw_error:47,corrected_error:39},{n:10,raw_error:47,corrected_error:29},{n:20,raw_error:47,corrected_error:19},{n:30,raw_error:47,corrected_error:12}]};
+const demoPatterns = [
+ "You underestimate vendor-dependent work by about 2×. Across similar projects, external hand-offs consistently extend delivery.",
+ "Your 85% confidence forecasts have landed within range 52% of the time. Your confidence is currently higher than your observed hit rate.",
+ "Internal-only work is your most reliable category. Your estimates there have historically stayed close to actual delivery."
+];
+
+const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+async function api(path, method="GET", body=null) {
+ if (USE_MOCK) {
+  await wait(600);
+  return mockApi(path, method, body);
+ }
+ const response = await fetch(API_BASE_URL + path, {
+  method, headers:{"Content-Type":"application/json"},
+  ...(body ? {body:JSON.stringify(body)} : {})
+ });
+ if (!response.ok) {
+  let message = `Request failed (${response.status})`;
+  try { const data = await response.json(); message = data.detail || data.message || message; } catch {}
+  throw new Error(message);
+ }
+ if (response.status === 204) return {};
+ return response.json();
+}
+function mockApi(path, method, body) {
+ if (path === "/seed" && method === "POST") { history = structuredClone(demoHistory); return {ok:true}; }
+ if (path === "/reset" && method === "POST") { history=[]; currentPrediction=null; return {ok:true}; }
+ if (path === "/predict" && method === "POST") {
+  const id = "mock-" + Date.now();
+  const raw = Number(body.estimate_days);
+  const matches = body.task_type === "vendor-dependent" ? demoReceipts : [];
+  const enough = body.memory_on && matches.length >= 3;
+  const adjusted = enough ? Math.round(raw * 2 * 10)/10 : raw;
+  const confidenceBucket = demoCalibration.buckets.find(b => Math.abs(b.stated-body.confidence)<=5);
+  return {prediction_id:id,raw_estimate:raw,adjusted_estimate:adjusted,corrected_confidence:confidenceBucket?.actual ?? body.confidence,
+   receipts:enough ? structuredClone(demoReceipts) : [],
+   explanation:enough ? "Your six comparable vendor-dependent projects took about twice as long as the original estimates. Foresight adjusted this forecast using the median pattern in those completed outcomes." : body.memory_on ? "There is not enough comparable history to make a reliable adjustment yet. Foresight is keeping your original estimate until more outcomes are available." : "Memory is off, so this forecast is your estimate without historical adjustment.",
+   note: enough ? "Personal pattern detected" : "Not enough history to adjust yet"};
+ }
+ if (path === "/outcome" && method === "POST") {
+  const item=history.find(x=>x.prediction_id===body.prediction_id); if(item) item.actual_days=Number(body.actual_days);
+  return {ok:true};
+ }
+ if (path === "/calibration") return structuredClone(demoCalibration);
+ if (path === "/patterns") return {patterns:structuredClone(demoPatterns)};
+ if (path === "/history") return structuredClone(history);
+ return {};
+}
+function showToast(message) {
+ const t=$("toast");t.textContent=message;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),3200);
+}
+function setLoading(button, loading, label) { button.disabled=loading;button.dataset.original ||= button.innerHTML;button.innerHTML=loading?"<span>◌</span> Working…":(label || button.dataset.original); }
+function animateNumber(element, from, to, suffix="", decimals=0) {
+ if (!element) return;
+ if (reducedMotion) {element.textContent=Number(to).toFixed(decimals)+suffix;return;}
+ const start=performance.now(),duration=850;
+ function frame(now){const p=Math.min(1,(now-start)/duration),ease=1-Math.pow(1-p,3),value=from+(to-from)*ease;element.textContent=value.toFixed(decimals)+suffix;if(p<1)requestAnimationFrame(frame);}
+ requestAnimationFrame(frame);
+}
+function formatDays(n){return `${Number(n).toLocaleString(undefined,{maximumFractionDigits:1})} days`;}
+function renderResult(data, task, confidence) {
+ currentPrediction=data;
+ const raw=Number(data.raw_estimate), adjusted=Number(data.adjusted_estimate);
+ const hasAdjustment=memoryOn && Math.abs(adjusted-raw)>.001 && (data.receipts||[]).length>=3;
+ const enough=memoryOn && (data.receipts||[]).length>=3;
+ const root=$("resultContent");
+ if (!memoryOn) {
+  root.innerHTML=`<div class="comparison"><div><div class="compare-label">Your estimate</div><div class="compare-number raw" id="rawNum">0</div><div class="compare-unit">calendar days</div></div><div class="compare-arrow">→</div><div><div class="compare-label">Foresight estimate</div><div class="compare-number raw" id="adjustedNum">0</div><div class="compare-unit">No adjustment applied</div></div></div><div class="memory-off"><strong>Memory is off. Your number, echoed back.</strong>Foresight did not recall your past predictions or apply a personal adjustment.</div><div class="explanation">${escapeHtml(data.explanation||"Memory is off. This is your estimate without historical context.")}</div>`;
+  animateNumber($("rawNum"),0,raw,"",1);animateNumber($("adjustedNum"),0,raw,"",1);
+  $("receiptMeta").textContent="Memory is off. No historical receipts were used."; $("receiptList").innerHTML=""; $("receiptsToggle").setAttribute("aria-expanded","false"); $("receiptList").hidden=true; $("receiptsSection").classList.remove("open");
+  $("resultStatus").textContent="Memory bypassed"; return;
+ }
+ if (!enough) {
+  root.innerHTML=`<div class="comparison"><div><div class="compare-label">Your estimate</div><div class="compare-number raw" id="rawNum">0</div><div class="compare-unit">calendar days</div></div><div class="compare-arrow">→</div><div><div class="compare-label">Foresight estimate</div><div class="compare-number raw" id="adjustedNum">0</div><div class="compare-unit">No adjustment yet</div></div></div><div class="memory-off" style="background:var(--amber-soft);border-color:color-mix(in srgb,var(--amber) 28%,var(--line));color:var(--amber)"><strong style="color:var(--amber)">Not enough history to adjust yet.</strong>Foresight needs at least 3 comparable completed predictions before applying a personal correction.</div><div class="explanation">${escapeHtml(data.explanation||"Keep logging outcomes. Your personal forecast model becomes more useful as evidence grows.")}</div>`;
+  animateNumber($("rawNum"),0,raw,"",1);animateNumber($("adjustedNum"),0,raw,"",1);
+  $("receiptMeta").textContent="No qualifying receipts for this forecast."; $("receiptList").innerHTML=""; $("resultStatus").textContent="Building your history"; return;
+ }
+ const gap=Math.max(0,adjusted-raw),max=Math.max(adjusted*1.2,raw*1.2,1),rawPct=raw/max*100,adjPct=adjusted/max*100;
+ root.innerHTML=`<div class="comparison"><div><div class="compare-label">YOU SAID</div><div class="compare-number raw" id="rawNum">0</div><div class="compare-unit">days · ${confidence}% confidence</div></div><div class="compare-arrow">→</div><div><div class="compare-label">FORESIGHT SAYS</div><div class="compare-number adjusted" id="adjustedNum">0</div><div class="compare-unit">days · memory-adjusted</div></div></div>
+ <div class="memory-context"><div class="context-top"><span class="context-label">Your estimate vs. your historical pattern</span><span class="delta">+${Math.round(gap*10)/10} days adjusted</span></div>
+ <div class="timeline"><div class="timeline-fill" id="timelineFill" style="width:${rawPct}%"></div><span class="marker" id="rawMarker" style="left:${rawPct}%"></span><span class="marker adjusted" id="adjustedMarker" style="left:${rawPct}%"></span></div>
+ <div class="timeline-legend"><span>0 days</span><span>${formatDays(max)}</span></div><div class="blindspot">↑ Your usual blind spot · +${Math.round(gap*10)/10} days</div></div>
+ <div class="confidence"><div class="confidence-box"><div class="small-label">YOUR STATED CONFIDENCE</div><strong>${confidence}%</strong></div><div class="confidence-box"><div class="small-label">HISTORICAL HIT RATE AT THIS LEVEL</div><strong class="warn">${Math.round(Number(data.corrected_confidence??52))}%</strong></div></div>
+ <div class="explanation">${escapeHtml(data.explanation||"Foresight used similar completed predictions to adjust this estimate.")}</div>`;
+ animateNumber($("rawNum"),0,raw,"",1);animateNumber($("adjustedNum"),raw,adjusted,"",1);
+ requestAnimationFrame(()=>{const m=$("adjustedMarker"),f=$("timelineFill");if(m)m.style.left=adjPct+"%";if(f)f.style.width=adjPct+"%";});
+ $("receiptMeta").textContent=`Based on ${(data.receipts||[]).length} similar past predictions · View evidence`;
+ const list=$("receiptList");list.innerHTML=(data.receipts||[]).map(r=>`<div class="receipt"><div><div class="receipt-task">${escapeHtml(r.task)}</div><div class="receipt-date">${escapeHtml(r.date||"Date unavailable")}</div></div><div class="receipt-values"><span>${r.estimate_days}d</span> → <b>${r.actual_days}d</b></div></div>`).join("");
+ $("receiptsSection").classList.add("pulse");$("memorySwitch").classList.add("pulse");setTimeout(()=>{$("receiptsSection").classList.remove("pulse");$("memorySwitch").classList.remove("pulse");},1200);
+ $("resultStatus").textContent="Personal memory applied";
+}
+function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function renderHistory(rows) {
+ history=rows||[];const body=$("historyBody");
+ if(!history.length){body.innerHTML=`<tr><td colspan="6"><div class="empty"><strong>Your history is ready to begin.</strong>Load demo data or make a prediction to start building memory.</div></td></tr>`;return;}
+ body.innerHTML=history.map(item=>`<tr><td><span class="task-name">${escapeHtml(item.task)}</span></td><td><span class="type-tag">${escapeHtml(item.task_type)}</span></td><td>${formatDays(item.estimate_days)}</td><td>${item.actual_days==null?"—":formatDays(item.actual_days)}</td><td><span class="status ${item.actual_days==null?"pending":"done"}">${item.actual_days==null?"Awaiting outcome":"Outcome logged"}</span></td><td>${item.actual_days==null?`<button class="link-btn" data-outcome="${escapeHtml(item.prediction_id)}">Log outcome +</button>`:""}</td></tr>`).join("");
+ body.querySelectorAll("[data-outcome]").forEach(btn=>btn.addEventListener("click",()=>openOutcome(btn.dataset.outcome)));
+}
+function renderPatterns(items) {
+ patterns=items||[];$("patternCount").textContent=`${patterns.length} signals`;
+ $("patternList").innerHTML=patterns.length?patterns.map((p,i)=>`<div class="pattern"><div class="pattern-icon">${["↗","◷","◎"][i%3]}</div><p>${escapeHtml(p)}</p></div>`).join(""):`<div class="empty"><strong>No patterns yet</strong>Log a few outcomes to reveal your personal forecasting habits.</div>`;
+}
+function chartTheme(){const s=getComputedStyle(document.documentElement);return {text:s.getPropertyValue("--muted").trim(),grid:s.getPropertyValue("--line").trim(),accent:s.getPropertyValue("--accent").trim(),raw:s.getPropertyValue("--raw").trim()};}
+function renderCharts(data) {
+ calibration=data||demoCalibration;const c=chartTheme();
+ if(typeof Chart==="undefined")return;
+ const common={responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:c.text,usePointStyle:true,boxWidth:7,font:{family:"Inter",size:9}}}},scales:{x:{ticks:{color:c.text,font:{size:9}},grid:{color:c.grid},title:{display:true,text:"Stated confidence (%)",color:c.text,font:{size:9}}},y:{min:0,max:100,ticks:{color:c.text,font:{size:9}},grid:{color:c.grid},title:{display:true,text:"Actual hit rate (%)",color:c.text,font:{size:9}}}}};
+ if(calibrationChart)calibrationChart.destroy();
+ const ctx=$("calibrationChart").getContext("2d");
+ calibrationChart=new Chart(ctx,{type:"scatter",data:{datasets:[
+  {label:"Perfect calibration",data:[{x:50,y:50},{x:100,y:100}],showLine:true,borderDash:[5,5],borderColor:c.raw,pointRadius:0,borderWidth:1.5},
+  {label:"Your history",data:(data.buckets||[]).map(b=>({x:b.stated,y:b.actual})),backgroundColor:c.accent,borderColor:c.accent,pointRadius:4,pointHoverRadius:6}
+ ]},options:{...common,scales:{...common.scales,x:{...common.scales.x,min:40,max:100},y:{...common.scales.y,min:0,max:100}}}});
+ if(learningChart)learningChart.destroy();
+ const lc=$("learningChart").getContext("2d");
+ learningChart=new Chart(lc,{type:"line",data:{labels:(data.learning_curve||[]).map(x=>x.n),datasets:[
+  {label:"Raw error",data:(data.learning_curve||[]).map(x=>x.raw_error),borderColor:c.raw,backgroundColor:c.raw,tension:.3,pointRadius:3},
+  {label:"Memory-corrected",data:(data.learning_curve||[]).map(x=>x.corrected_error),borderColor:c.accent,backgroundColor:c.accent,tension:.3,pointRadius:4}
+ ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:c.text,usePointStyle:true,boxWidth:7,font:{family:"Inter",size:9}}}},scales:{x:{title:{display:true,text:"Predictions remembered",color:c.text,font:{size:9}},ticks:{color:c.text,font:{size:9}},grid:{color:c.grid}},y:{title:{display:true,text:"Forecast error (%)",color:c.text,font:{size:9}},ticks:{color:c.text,font:{size:9}},grid:{color:c.grid},beginAtZero:true}}}});
+ $("errorStat").innerHTML=`${data.raw_error}% <span style="color:var(--subtle);font-size:14px">→</span> ${data.corrected_error}%`;
+ $("errorChange").textContent=`−${Math.max(0,data.raw_error-data.corrected_error)} pts`;
+ $("learningStat").textContent=data.corrected_error<data.raw_error?"Improving":"Learning";
+}
+async function loadInsights() {
+ try {const [c,p,h]=await Promise.all([api("/calibration"),api("/patterns"),api("/history")]);renderCharts(c);renderPatterns(p.patterns||[]);renderHistory(h);}
+ catch(e){$("patternList").innerHTML=`<div class="error-box">Couldn't load insights: ${escapeHtml(e.message)} <button class="link-btn" id="retryInsights">Retry</button></div>`;$("retryInsights")?.addEventListener("click",loadInsights);}
+}
+async function forecast(event) {
+ event.preventDefault();$("taskError").textContent="";$("estimateError").textContent="";
+ const task=$("task").value.trim(),estimate=Number($("estimate").value),confidence=Number($("confidence").value);
+ let valid=true;if(!task){$("taskError").textContent="Add a short description of the work.";valid=false;}
+ if(!Number.isFinite(estimate)||estimate<=0){$("estimateError").textContent="Enter a duration greater than zero.";valid=false;}
+ if(!valid)return;
+ const btn=$("forecastBtn");setLoading(btn,true);
+ $("resultStatus").textContent="Checking your history…";
+ try {
+  const payload={task,task_type:$("taskType").value,estimate_days:estimate,confidence,reasoning:$("reasoning").value.trim(),memory_on:memoryOn};
+  const result=await api("/predict","POST",payload);renderResult(result,task,confidence);
+  if(result.prediction_id){const existing=history.some(x=>x.prediction_id===result.prediction_id);if(!existing){history.unshift({prediction_id:result.prediction_id,task,task_type:payload.task_type,estimate_days:estimate,actual_days:null,date:new Date().toISOString().slice(0,10)});renderHistory(history);}}
+ } catch(e) {
+  $("resultStatus").textContent="Unable to forecast";
+  $("resultContent").innerHTML=`<div class="error-box">Foresight couldn't reach its memory service. Your estimate has not been adjusted. ${escapeHtml(e.message)}<br><button class="link-btn" id="retryForecast">Retry forecast</button></div>`;
+  $("retryForecast")?.addEventListener("click",()=> $("forecastForm").requestSubmit());
+ } finally {setLoading(btn,false,"Forecast <span aria-hidden='true'>→</span>");}
+}
+function openOutcome(id){selectedOutcomeId=id;const item=history.find(x=>x.prediction_id===id);$("modalTask").textContent=item?item.task:"Enter the actual duration."; $("actualDays").value="";$("actualError").textContent="";$("outcomeModal").classList.add("show");$("actualDays").focus();}
+function closeOutcome(){$("outcomeModal").classList.remove("show");selectedOutcomeId=null;}
+async function saveOutcome(){
+ const actual=Number($("actualDays").value);if(!Number.isFinite(actual)||actual<=0){$("actualError").textContent="Enter an actual duration greater than zero.";return;}
+ const btn=$("saveOutcome");setLoading(btn,true);
+ try {
+  await api("/outcome","POST",{prediction_id:selectedOutcomeId,actual_days:actual});
+  const row=history.find(x=>x.prediction_id===selectedOutcomeId);if(row)row.actual_days=actual;
+  renderHistory(history);closeOutcome();await loadInsights();showToast("Outcome saved. Foresight just got a little smarter.");
+ } catch(e){$("actualError").textContent=`Couldn't save outcome: ${e.message}`;}
+ finally{setLoading(btn,false,"Save outcome");}
+}
+async function seedDemo(){
+ const btn=$("seedBtn");setLoading(btn,true);
+ try{await api("/seed","POST");if(USE_MOCK)history=structuredClone(demoHistory);await loadInsights();showToast("Demo memory loaded. Try a vendor-dependent forecast.");}
+ catch(e){showToast("Could not load demo data: "+e.message);}
+ finally{setLoading(btn,false,"↻ Load demo data");}
+}
+async function resetDemo(){
+ if(!confirm("Reset the demo workspace? This clears the demo predictions and memory."))return;
+ try{await api("/reset","POST");history=[];renderHistory([]);renderPatterns([]);$("resultContent").innerHTML=`<div class="empty"><strong>Workspace reset.</strong>Your next prediction starts a new memory trail.</div>`;$("receiptMeta").textContent="Past evidence will appear here after your forecast.";$("receiptList").innerHTML="";renderCharts({buckets:[],raw_error:0,corrected_error:0,learning_curve:[]});showToast("Demo workspace reset.");}
+ catch(e){showToast("Reset failed: "+e.message);}
+}
+$("forecastForm").addEventListener("submit",forecast);
+$("confidence").addEventListener("input",e=>$("confidenceValue").textContent=e.target.value+"%");
+$("memorySwitch").addEventListener("click",()=>{
+ memoryOn=!memoryOn;$("memorySwitch").setAttribute("aria-checked",String(memoryOn));$("memorySwitch").setAttribute("aria-label",memoryOn?"Turn memory off":"Turn memory on");$("memoryText").textContent=memoryOn?"ON":"OFF";$("memoryText").style.color=memoryOn?"var(--accent-ink)":"var(--muted)";
+ if(currentPrediction){const confidence=Number($("confidence").value);renderResult(currentPrediction,$("task").value,confidence);}
+});
+$("receiptsToggle").addEventListener("click",()=>{const list=$("receiptList"),open=list.hidden;list.hidden=!open;$("receiptsToggle").setAttribute("aria-expanded",String(open));$("receiptsSection").classList.toggle("open",open);});
+document.querySelectorAll("[data-tab]").forEach(tab=>tab.addEventListener("click",()=>{
+ document.querySelectorAll("[data-tab]").forEach(t=>t.setAttribute("aria-selected",String(t===tab)));
+ ["calibration","learning","patterns"].forEach(name=>$(name+"Panel").hidden=name!==tab.dataset.tab);
+ if(tab.dataset.tab==="learning"&&learningChart)learningChart.resize();
+}));
+$("seedBtn").addEventListener("click",seedDemo);$("resetBtn").addEventListener("click",resetDemo);$("refreshBtn").addEventListener("click",loadInsights);
+$("cancelModal").addEventListener("click",closeOutcome);$("saveOutcome").addEventListener("click",saveOutcome);
+$("outcomeModal").addEventListener("click",e=>{if(e.target===$("outcomeModal"))closeOutcome();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeOutcome();});
+$("themeBtn").addEventListener("click",()=>{
+ const root=document.documentElement;const next=root.dataset.theme==="dark"?"light":"dark";root.dataset.theme=next;localStorage.setItem("foresight-theme",next);if(calibration)renderCharts(calibration);
+});
+(function initTheme(){const saved=localStorage.getItem("foresight-theme");if(saved)document.documentElement.dataset.theme=saved;else if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.theme="dark";})();
+(async function init(){await loadInsights();})();
+</script>
+</body>
+</html>
