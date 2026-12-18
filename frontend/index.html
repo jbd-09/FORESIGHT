@@ -28,7 +28,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{
 :focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 65%,transparent);outline-offset:2px}
 .app{max-width:1500px;margin:auto;padding:0 32px 48px}
 .topbar{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:20px}
-.brand{display:flex;align-items:center;gap:12px;min-width:220px}.logo{width:36px;height:36px;border-radius:11px;background:var(--accent);display:grid;place-items:center;color:#fff;font-weight:750;font-size:18px;box-shadow:0 5px 14px color-mix(in srgb,var(--accent) 25%,transparent)}
+.brand{display:flex;align-items:center;gap:12px;min-width:220px}.logo{flex:none;width:36px;height:36px;border-radius:11px;background:var(--accent);display:grid;place-items:center;color:#fff;font-weight:750;font-size:18px;box-shadow:0 5px 14px color-mix(in srgb,var(--accent) 25%,transparent)}
 .brand-name{font-size:17px;font-weight:750;letter-spacing:-.5px}.tagline{font-size:11px;color:var(--muted);margin-top:1px}
 .top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:9px;padding:9px 13px;font-size:12px;font-weight:650;transition:.18s ease;display:inline-flex;align-items:center;justify-content:center;gap:7px}
 .btn:hover{border-color:var(--subtle);transform:translateY(-1px)}.btn.primary{background:var(--accent);border-color:var(--accent);color:white}.btn.primary:hover{filter:brightness(1.06)}.btn.ghost{background:transparent}.btn.small{padding:7px 10px;font-size:11px}.btn.danger{color:var(--danger)}
@@ -51,18 +51,18 @@ input::placeholder,textarea::placeholder{color:var(--subtle)}.hint{font-size:10p
 .timeline{height:9px;border-radius:10px;background:var(--raw-soft);position:relative;margin:0 5px 8px}.timeline-fill{height:100%;width:50%;background:linear-gradient(90deg,var(--raw),var(--accent));border-radius:10px;transition:width 1s ease}.marker{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;border:2px solid var(--surface);transform:translate(-50%,-50%);box-shadow:0 0 0 1px var(--raw);background:var(--raw);transition:left 1s cubic-bezier(.2,.8,.2,1)}.marker.adjusted{background:var(--accent);box-shadow:0 0 0 1px var(--accent)}.timeline-legend{display:flex;justify-content:space-between;font-size:9px;color:var(--muted)}.blindspot{font-size:10px;color:var(--accent-ink);text-align:center;margin-top:10px;font-weight:650}
 .confidence{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}.confidence-box{background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:10px 11px}.confidence-box .small-label{font-size:9px;color:var(--muted)}.confidence-box strong{display:block;font-family:var(--mono);font-size:20px;margin-top:3px}.confidence-box strong.warn{color:var(--amber)}
 .explanation{margin-top:13px;padding:12px 13px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 8px 8px 0;font-size:11px;line-height:1.65;color:var(--text)}
-.receipts{border-top:1px solid var(--line);padding:14px 20px 17px}.receipts-toggle{width:100%;display:flex;justify-content:space-between;align-items:center;border:0;background:none;color:var(--text);padding:0;text-align:left}.receipts-title{font-size:11px;font-weight:750}.receipts-meta{font-size:10px;color:var(--muted);margin-top:3px}.chevron{color:var(--muted);transition:transform .2s}.receipts.open .chevron{transform:rotate(180deg)}.receipt-list{display:grid;gap:7px;margin-top:12px}.receipt{border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:var(--surface-2);display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center}.receipt-task{font-size:10px;font-weight:650}.receipt-date{font-size:9px;color:var(--muted);margin-top:2px}.receipt-values{font-family:var(--mono);font-size:10px;text-align:right}.receipt-values b{color:var(--accent-ink)}.receipt-values span{color:var(--muted)}
+.receipts{border-top:1px solid var(--line);padding:14px 20px 17px}.receipts-toggle{width:100%;display:flex;justify-content:space-between;align-items:center;border:0;background:none;color:var(--text);padding:0;text-align:left}.receipts-title{display:block;font-size:11px;font-weight:750}.receipts-meta{display:block;font-size:10px;color:var(--muted);margin-top:3px}.chevron{color:var(--muted);transition:transform .2s}.receipts.open .chevron{transform:rotate(180deg)}.receipt-list{display:grid;gap:7px;margin-top:12px}.receipt{border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:var(--surface-2);display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center}.receipt-task{font-size:10px;font-weight:650}.receipt-date{font-size:9px;color:var(--muted);margin-top:2px}.receipt-values{font-family:var(--mono);font-size:10px;text-align:right}.receipt-values b{color:var(--accent-ink)}.receipt-values span{color:var(--muted)}
 .memory-off{background:var(--raw-soft);border:1px solid var(--line);border-radius:9px;padding:13px;font-size:11px;color:var(--muted);margin-top:15px}.memory-off strong{display:block;color:var(--text);margin-bottom:3px}
 .insights-col{display:grid;gap:16px}.tabs{display:flex;gap:3px;padding:0 16px 12px;border-bottom:1px solid var(--line)}.tab{border:0;background:transparent;color:var(--muted);padding:7px 9px;border-radius:7px;font-size:10px;font-weight:650}.tab[aria-selected="true"]{background:var(--accent-soft);color:var(--accent-ink)}
 .panel{padding:15px 17px 17px}.panel[hidden]{display:none}.stat-row{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-bottom:13px}.stat-title{font-size:10px;color:var(--muted)}.stat-value{font-family:var(--mono);font-size:22px;letter-spacing:-.6px;margin-top:2px}.stat-change{font-size:10px;color:var(--green);font-weight:700}.chart-wrap{height:175px;position:relative}.chart-caption{font-size:9px;color:var(--muted);margin-top:8px}
 .pattern-list{display:grid;gap:8px}.pattern{padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface-2);display:flex;gap:10px;align-items:flex-start}.pattern-icon{width:25px;height:25px;border-radius:7px;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;flex:none;font-size:12px}.pattern p{font-size:10px;margin:1px 0 0;line-height:1.55}.pattern strong{font-weight:750}
 .history-card{margin-top:16px}.history-head{padding:16px 18px 12px;display:flex;justify-content:space-between;align-items:center}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:left;padding:10px 12px;border-top:1px solid var(--line);font-size:10px}th{color:var(--muted);font-weight:650;background:var(--surface-2);font-size:9px;text-transform:uppercase;letter-spacing:.06em}td:first-child,th:first-child{padding-left:18px}.task-name{font-weight:650;color:var(--text)}.type-tag{padding:3px 6px;border-radius:5px;background:var(--surface-2);color:var(--muted);font-size:9px}.status{font-size:9px;font-weight:700}.status.done{color:var(--green)}.status.pending{color:var(--amber)}.link-btn{border:0;background:none;color:var(--accent-ink);font-size:10px;font-weight:700;padding:4px}.empty{padding:24px;text-align:center;color:var(--muted);font-size:11px}.empty strong{display:block;color:var(--text);font-size:12px;margin-bottom:4px}
 .skeleton{background:linear-gradient(90deg,var(--surface-2) 25%,var(--line) 45%,var(--surface-2) 65%);background-size:200% 100%;animation:shimmer 1.4s infinite;border-radius:7px}@keyframes shimmer{to{background-position:-200% 0}}.skeleton-line{height:12px;margin:9px 0}.error-box{border:1px solid color-mix(in srgb,var(--danger) 30%,var(--line));background:var(--danger-soft);padding:12px;border-radius:9px;font-size:11px;color:var(--danger)}
-.toast{position:fixed;right:24px;bottom:24px;background:var(--text);color:var(--surface);padding:12px 16px;border-radius:10px;box-shadow:var(--shadow);font-size:12px;z-index:20;opacity:0;transform:translateY(10px);pointer-events:none;transition:.25s}.toast.show{opacity:1;transform:translateY(0)}
+.toast{position:fixed;right:24px;bottom:24px;max-width:calc(100vw - 48px);background:var(--text);color:var(--surface);padding:12px 16px;border-radius:10px;box-shadow:var(--shadow);font-size:12px;z-index:20;opacity:0;transform:translateY(10px);pointer-events:none;transition:.25s}.toast.show{opacity:1;transform:translateY(0)}
 .modal-backdrop{position:fixed;inset:0;background:#10152580;display:none;place-items:center;padding:20px;z-index:30}.modal-backdrop.show{display:grid}.modal{width:min(100%,390px);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 20px 60px #0003}.modal h2{font-size:16px;margin:0 0 5px}.modal p{font-size:11px;color:var(--muted);margin:0 0 16px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
 .footer{display:flex;justify-content:space-between;gap:12px;padding:22px 2px;color:var(--subtle);font-size:10px}
 @media(max-width:1120px){.workspace{grid-template-columns:minmax(250px,.8fr) minmax(400px,1.3fr)}.insights-col{grid-column:1/-1;grid-template-columns:1fr 1fr}.form-card{position:static}}
-@media(max-width:760px){.app{padding:0 14px 32px}.topbar{height:auto;min-height:72px;padding:12px 0;align-items:flex-start}.brand{min-width:0}.tagline{display:none}.top-actions{justify-content:flex-end;gap:6px}.top-actions .btn{padding:8px;font-size:10px}.memory-control{padding:6px 8px}.memory-label{display:none}.page-intro{padding:22px 0 16px}.page-intro h1{font-size:21px}.workspace{grid-template-columns:1fr}.insights-col{grid-column:auto;grid-template-columns:1fr}.form-card{order:1}.hero{order:2}.insights-col{order:3}.compare-number{font-size:39px}.history-card{margin-top:14px}.footer{flex-direction:column}}
+@media(max-width:760px){.toast{top:14px;bottom:auto;left:14px;right:14px;max-width:none;transform:translateY(-10px)}.toast.show{transform:none}.app{padding:0 14px 32px}.topbar{height:auto;min-height:72px;padding:12px 0;align-items:flex-start}.brand{min-width:0}.tagline{display:none}.top-actions{justify-content:flex-end;gap:6px}.top-actions .btn{padding:8px;font-size:10px}.memory-control{padding:6px 8px}.memory-label{display:none}.page-intro{padding:22px 0 16px}.page-intro h1{font-size:21px}.workspace{grid-template-columns:1fr}.insights-col{grid-column:auto;grid-template-columns:1fr}.form-card{order:1}.hero{order:2}.insights-col{order:3}.compare-number{font-size:39px}.history-card{margin-top:14px}.footer{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -239,13 +239,48 @@ function renderResult(data, task, confidence) {
  const raw=Number(data.raw_estimate), adjusted=Number(data.adjusted_estimate);
  const hasAdjustment=memoryOn && Math.abs(adjusted-raw)>.001 && (data.receipts||[]).length>=3;
  const enough=memoryOn && (data.receipts||[]).length>=3;
- const root=$("resultContent");
- if (!memoryOn) {
-  root.innerHTML=`<div class="comparison"><div><div class="compare-label">Your estimate</div><div class="compare-number raw" id="rawNum">0</div><div class="compare-unit">calendar days</div></div><div class="compare-arrow">→</div><div><div class="compare-label">Foresight estimate</div><div class="compare-number raw" id="adjustedNum">0</div><div class="compare-unit">No adjustment applied</div></div></div><div class="memory-off"><strong>Memory is off. Your number, echoed back.</strong>Foresight did not recall your past predictions or apply a personal adjustment.</div><div class="explanation">${escapeHtml(data.explanation||"Memory is off. This is your estimate without historical context.")}</div>`;
-  animateNumber($("rawNum"),0,raw,"",1);animateNumber($("adjustedNum"),0,raw,"",1);
-  $("receiptMeta").textContent="Memory is off. No historical receipts were used."; $("receiptList").innerHTML=""; $("receiptsToggle").setAttribute("aria-expanded","false"); $("receiptList").hidden=true; $("receiptsSection").classList.remove("open");
-  $("resultStatus").textContent="Memory bypassed"; return;
- }
+ const root=$("resultContent");if (!memoryOn) {
+  root.innerHTML = `
+    <div class="comparison">
+      <div>
+        <div class="compare-label">Your estimate</div>
+        <div class="compare-number raw" id="rawNum">0</div>
+        <div class="compare-unit">calendar days</div>
+      </div>
+      <div class="compare-arrow">→</div>
+      <div>
+        <div class="compare-label">Foresight estimate</div>
+        <div class="compare-number raw" id="adjustedNum">0</div>
+        <div class="compare-unit">No adjustment applied</div>
+      </div>
+    </div>
+
+    <div class="memory-off">
+      <strong>Memory is off. Your number, echoed back.</strong>
+      Foresight did not recall your past predictions or apply a personal adjustment.
+    </div>
+
+    <div class="explanation">
+      Memory is off. No historical predictions were recalled,
+      and no personal adjustment was applied.
+    </div>
+  `;
+
+  animateNumber($("rawNum"), 0, raw, "", 1);
+  animateNumber($("adjustedNum"), 0, raw, "", 1);
+
+  $("receiptMeta").textContent =
+    "Memory is off. No historical receipts were used.";
+
+  $("receiptList").innerHTML = "";
+  $("receiptsToggle").setAttribute("aria-expanded", "false");
+  $("receiptList").hidden = true;
+  $("receiptsSection").classList.remove("open");
+
+  $("resultStatus").textContent = "Memory bypassed";
+  return;
+}
+
  if (!enough) {
   root.innerHTML=`<div class="comparison"><div><div class="compare-label">Your estimate</div><div class="compare-number raw" id="rawNum">0</div><div class="compare-unit">calendar days</div></div><div class="compare-arrow">→</div><div><div class="compare-label">Foresight estimate</div><div class="compare-number raw" id="adjustedNum">0</div><div class="compare-unit">No adjustment yet</div></div></div><div class="memory-off" style="background:var(--amber-soft);border-color:color-mix(in srgb,var(--amber) 28%,var(--line));color:var(--amber)"><strong style="color:var(--amber)">Not enough history to adjust yet.</strong>Foresight needs at least 3 comparable completed predictions before applying a personal correction.</div><div class="explanation">${escapeHtml(data.explanation||"Keep logging outcomes. Your personal forecast model becomes more useful as evidence grows.")}</div>`;
   animateNumber($("rawNum"),0,raw,"",1);animateNumber($("adjustedNum"),0,raw,"",1);
@@ -279,7 +314,7 @@ function renderPatterns(items) {
 function chartTheme(){const s=getComputedStyle(document.documentElement);return {text:s.getPropertyValue("--muted").trim(),grid:s.getPropertyValue("--line").trim(),accent:s.getPropertyValue("--accent").trim(),raw:s.getPropertyValue("--raw").trim()};}
 function renderCharts(data) {
  calibration=data||demoCalibration;const c=chartTheme();
- if(typeof Chart==="undefined")return;
+ if(typeof Chart==="undefined"){document.querySelectorAll(".chart-wrap").forEach(w=>{w.innerHTML='<div class="empty"><strong>Charts unavailable.</strong>Couldn\'t load the chart library. Check your connection and refresh.</div>';});return;}
  const common={responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:c.text,usePointStyle:true,boxWidth:7,font:{family:"Inter",size:9}}}},scales:{x:{ticks:{color:c.text,font:{size:9}},grid:{color:c.grid},title:{display:true,text:"Stated confidence (%)",color:c.text,font:{size:9}}},y:{min:0,max:100,ticks:{color:c.text,font:{size:9}},grid:{color:c.grid},title:{display:true,text:"Actual hit rate (%)",color:c.text,font:{size:9}}}}};
  if(calibrationChart)calibrationChart.destroy();
  const ctx=$("calibrationChart").getContext("2d");
