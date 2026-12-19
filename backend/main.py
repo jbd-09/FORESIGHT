@@ -9,6 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from backend.models import PredictionRequest, OutcomeRequest
 from backend.forecast import calculate_forecast
 from backend.memory import store_memory, recall_memory, reflect_memory
+from backend.llm import generate_forecast_explanation
 
 
 app = FastAPI(title="FORESIGHT API")
@@ -88,6 +89,15 @@ def predict(request: PredictionRequest):
         request.memory_on
     )
 
+    # Generate a natural-language explanation using Groq.
+    # The LLM explains the result but never changes the estimate.
+    explanation = generate_forecast_explanation(
+        task=request.task,
+        category=request.category,
+        forecast=result,
+        historical_records=history
+    )
+
     prediction_id = str(uuid.uuid4())
 
     record = {
@@ -126,10 +136,12 @@ def predict(request: PredictionRequest):
     return {
         "prediction_id": prediction_id,
         **result,
+        "explanation": explanation,
         "evidence": history[-5:] if result["adjusted"] else [],
         "memories_found": len(memories),
         "memory_insight": memory_insight
     }
+
 
 @app.post("/outcome")
 def outcome(request: OutcomeRequest):

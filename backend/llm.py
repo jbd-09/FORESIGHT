@@ -96,8 +96,9 @@ def generate_forecast_explanation(
                     ),
                 },
             ],
-            temperature=0.2,
-            max_tokens=180,
+                        temperature=0.2,
+            max_completion_tokens=512,
+            include_reasoning=False,
         )
 
         explanation = completion.choices[0].message.content
