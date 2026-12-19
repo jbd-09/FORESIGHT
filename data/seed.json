@@ -1,0 +1,366 @@
+{
+    "training": [
+        {
+            "prediction_id": "seed-training-001",
+            "task": "Build login page",
+            "category": "frontend",
+            "estimated_days": 3,
+            "actual_days": 4,
+            "confidence": 85,
+            "memory_on": true
+        },
+        {
+            "prediction_id": "seed-training-002",
+            "task": "Create dashboard UI",
+            "category": "frontend",
+            "estimated_days": 5,
+            "actual_days": 6,
+            "confidence": 80,
+            "memory_on": true
+        },
+        {
+            "prediction_id": "seed-training-003",
+            "task": "Implement navigation",
+            "category": "frontend",
+            "estimated_days": 2,
+            "actual_days": 2.5,
+            "confidence": 90,
+            "memory_on": true
+        },
+        {
+            "prediction_id": "seed-training-004",
+            "task": "Build profile page",
+            "category": "frontend",
+            "estimated_days": 4,
+            "actual_days": 5,
+            "confidence": 75,
+            "memory_on": true
+        },
+        {
+            "prediction_id": "seed-training-005",
+            "task": "Add responsive styling",
+            "category": "frontend",
+            "estimated_days": 3,
+            "actual_days": 3.5,
+            "confidence": 85,
+            "memory_on": true
+        },
+        {
+            "prediction_id": "seed-training-006",
+            "task": "Integrate frontend forms",
+            "category": "frontend",
+            "estimated_days": 4,
+            "actual_days": 5,
+            "confidence": 80,
+            "memory_on": true
+        },
+        {
+            "prediction_id": "seed-training-007",
+            "task": "Create authentication API",
+            "category": "backend",
+            "estimated_days": 5,
+            "actual_days": 4,
+            "confidence": 85,
+            "memory_on": true
+        },
+        {
+            "prediction_id": "seed-training-008",
+            "task": "Build prediction endpoint",
+            "category": "backend",
+            "estimated_days": 4,
+            "actual_days": 3.5,
+            "confidence": 80,
+            "memory_on": true
+        },
+        {
+            "prediction_id": "seed-training-009",
+            "task": "Implement database operations",
+            "category": "backend",
+            "estimated_days": 6,
+            "actual_days": 5,
+            "confidence": 75,
+            "memory_on": true
+        },
+        {
+            "prediction_id": "seed-training-010",
+            "task": "Add input validation",
+            "category": "backend",
+            "estimated_days": 2,
+            "actual_days": 2,
+            "confidence": 90,
+            "memory_on": true
+        },
+        {
+            "prediction_id": "seed-training-011",
+            "task": "Integrate external API",
+            "category": "backend",
+            "estimated_days": 5,
+            "actual_days": 6,
+            "confidence": 70,
+            "memory_on": true
+        },
+        {
+            "prediction_id": "seed-training-012",
+            "task": "Implement error handling",
+            "category": "backend",
+            "estimated_days": 3,
+            "actual_days": 2.5,
+            "confidence": 85,
+            "memory_on": true
+        },
+        {
+            "prediction_id": "seed-training-013",
+            "task": "Write unit tests",
+            "category": "testing",
+            "estimated_days": 3,
+            "actual_days": 4,
+            "confidence": 80,
+            "memory_on": true
+        },
+        {
+            "prediction_id": "seed-training-014",
+            "task": "Perform API testing",
+            "category": "testing",
+            "estimated_days": 4,
+            "actual_days": 5,
+            "confidence": 75,
+            "memory_on": true
+        },
+        {
+            "prediction_id": "seed-training-015",
+            "task": "Test authentication flow",
+            "category": "testing",
+            "estimated_days": 2,
+            "actual_days": 2.5,
+            "confidence": 85,
+            "memory_on": true
+        },
+        {
+            "prediction_id": "seed-training-016",
+            "task": "Perform integration testing",
+            "category": "testing",
+            "estimated_days": 5,
+            "actual_days": 6,
+            "confidence": 70,
+            "memory_on": true
+        },
+        {
+            "prediction_id": "seed-training-017",
+            "task": "Fix failing test cases",
+            "category": "testing",
+            "estimated_days": 3,
+            "actual_days": 4,
+            "confidence": 80,
+            "memory_on": true
+        },
+        {
+            "prediction_id": "seed-training-018",
+            "task": "Perform regression testing",
+            "category": "testing",
+            "estimated_days": 4,
+            "actual_days": 5,
+            "confidence": 75,
+            "memory_on": true
+        },
+        {
+            "prediction_id": "seed-training-019",
+            "task": "Write project README",
+            "category": "documentation",
+            "estimated_days": 2,
+            "actual_days": 2.5,
+            "confidence": 90,
+            "memory_on": true
+        },
+        {
+            "prediction_id": "seed-training-020",
+            "task": "Prepare API documentation",
+            "category": "documentation",
+            "estimated_days": 3,
+            "actual_days": 4,
+            "confidence": 80,
+            "memory_on": true
+        },
+        {
+            "prediction_id": "seed-training-021",
+            "task": "Write setup instructions",
+            "category": "documentation",
+            "estimated_days": 2,
+            "actual_days": 2,
+            "confidence": 85,
+            "memory_on": true
+        },
+        {
+            "prediction_id": "seed-training-022",
+            "task": "Document database design",
+            "category": "documentation",
+            "estimated_days": 3,
+            "actual_days": 3.5,
+            "confidence": 75,
+            "memory_on": true
+        },
+        {
+            "prediction_id": "seed-training-023",
+            "task": "Prepare technical report",
+            "category": "documentation",
+            "estimated_days": 5,
+            "actual_days": 6,
+            "confidence": 70,
+            "memory_on": true
+        },
+        {
+            "prediction_id": "seed-training-024",
+            "task": "Update user guide",
+            "category": "documentation",
+            "estimated_days": 2,
+            "actual_days": 3,
+            "confidence": 80,
+            "memory_on": true
+        },
+        {
+            "prediction_id": "seed-training-025",
+            "task": "Clean project dataset",
+            "category": "data_analysis",
+            "estimated_days": 3,
+            "actual_days": 4,
+            "confidence": 80,
+            "memory_on": true
+        },
+        {
+            "prediction_id": "seed-training-026",
+            "task": "Analyze historical records",
+            "category": "data_analysis",
+            "estimated_days": 4,
+            "actual_days": 5,
+            "confidence": 75,
+            "memory_on": true
+        },
+        {
+            "prediction_id": "seed-training-027",
+            "task": "Calculate evaluation metrics",
+            "category": "data_analysis",
+            "estimated_days": 2,
+            "actual_days": 2.5,
+            "confidence": 85,
+            "memory_on": true
+        },
+        {
+            "prediction_id": "seed-training-028",
+            "task": "Generate data visualizations",
+            "category": "data_analysis",
+            "estimated_days": 3,
+            "actual_days": 4,
+            "confidence": 80,
+            "memory_on": true
+        },
+        {
+            "prediction_id": "seed-training-029",
+            "task": "Prepare analysis report",
+            "category": "data_analysis",
+            "estimated_days": 4,
+            "actual_days": 5,
+            "confidence": 75,
+            "memory_on": true
+        },
+        {
+            "prediction_id": "seed-training-030",
+            "task": "Validate dataset quality",
+            "category": "data_analysis",
+            "estimated_days": 2,
+            "actual_days": 3,
+            "confidence": 85,
+            "memory_on": true
+        }
+    ],
+    "holdout": [
+        {
+            "prediction_id": "seed-holdout-001",
+            "task": "Build settings page",
+            "category": "frontend",
+            "estimated_days": 4,
+            "actual_days": 5,
+            "confidence": 80,
+            "memory_on": true
+        },
+        {
+            "prediction_id": "seed-holdout-002",
+            "task": "Improve mobile layout",
+            "category": "frontend",
+            "estimated_days": 3,
+            "actual_days": 4,
+            "confidence": 85,
+            "memory_on": true
+        },
+        {
+            "prediction_id": "seed-holdout-003",
+            "task": "Add reporting endpoint",
+            "category": "backend",
+            "estimated_days": 4,
+            "actual_days": 3.5,
+            "confidence": 80,
+            "memory_on": true
+        },
+        {
+            "prediction_id": "seed-holdout-004",
+            "task": "Optimize API performance",
+            "category": "backend",
+            "estimated_days": 5,
+            "actual_days": 6,
+            "confidence": 75,
+            "memory_on": true
+        },
+        {
+            "prediction_id": "seed-holdout-005",
+            "task": "Test complete user workflow",
+            "category": "testing",
+            "estimated_days": 4,
+            "actual_days": 5,
+            "confidence": 80,
+            "memory_on": true
+        },
+        {
+            "prediction_id": "seed-holdout-006",
+            "task": "Perform security testing",
+            "category": "testing",
+            "estimated_days": 3,
+            "actual_days": 4,
+            "confidence": 75,
+            "memory_on": true
+        },
+        {
+            "prediction_id": "seed-holdout-007",
+            "task": "Prepare deployment guide",
+            "category": "documentation",
+            "estimated_days": 3,
+            "actual_days": 4,
+            "confidence": 85,
+            "memory_on": true
+        },
+        {
+            "prediction_id": "seed-holdout-008",
+            "task": "Write testing documentation",
+            "category": "documentation",
+            "estimated_days": 2,
+            "actual_days": 3,
+            "confidence": 80,
+            "memory_on": true
+        },
+        {
+            "prediction_id": "seed-holdout-009",
+            "task": "Evaluate prediction accuracy",
+            "category": "data_analysis",
+            "estimated_days": 3,
+            "actual_days": 4,
+            "confidence": 80,
+            "memory_on": true
+        },
+        {
+            "prediction_id": "seed-holdout-010",
+            "task": "Prepare final evaluation results",
+            "category": "data_analysis",
+            "estimated_days": 4,
+            "actual_days": 5,
+            "confidence": 75,
+            "memory_on": true
+        }
+    ]
+}
