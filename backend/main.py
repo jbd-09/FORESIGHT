@@ -13,7 +13,6 @@ from backend.memory import store_memory, recall_memory, reflect_memory
 
 app = FastAPI(title="FORESIGHT API")
 
-# Allow the frontend to communicate with the backend.
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -77,7 +76,6 @@ def predict(request: PredictionRequest):
                 detail=f"Hindsight memory operation failed: {error}"
             )
 
-        # Use completed records of the same category.
         history = [
             record for record in records
             if record.get("category") == request.category
@@ -106,23 +104,24 @@ def predict(request: PredictionRequest):
     records.append(record)
     save_records(records)
 
-    try:
-        store_memory(
-            f"Prediction ID: {prediction_id}. "
-            f"Task: {request.task}. "
-            f"Category: {request.category}. "
-            f"Original estimate: {request.estimated_days} days. "
-            f"Adjusted estimate: {result['adjusted_estimate']} days."
-        )
+    if request.memory_on:
+        try:
+            store_memory(
+                f"Prediction ID: {prediction_id}. "
+                f"Task: {request.task}. "
+                f"Category: {request.category}. "
+                f"Original estimate: {request.estimated_days} days. "
+                f"Adjusted estimate: {result['adjusted_estimate']} days."
+            )
 
-    except Exception as error:
-        records.pop()
-        save_records(records)
+        except Exception as error:
+            records.pop()
+            save_records(records)
 
-        raise HTTPException(
-            status_code=502,
-            detail=f"Hindsight retain failed: {error}"
-        )
+            raise HTTPException(
+                status_code=502,
+                detail=f"Hindsight retain failed: {error}"
+            )
 
     return {
         "prediction_id": prediction_id,
@@ -131,7 +130,6 @@ def predict(request: PredictionRequest):
         "memories_found": len(memories),
         "memory_insight": memory_insight
     }
-
 
 @app.post("/outcome")
 def outcome(request: OutcomeRequest):
@@ -151,23 +149,24 @@ def outcome(request: OutcomeRequest):
             record["actual_days"] = request.actual_days
             save_records(records)
 
-            try:
-                store_memory(
-                    f"Completed prediction ID: {request.prediction_id}. "
-                    f"Task: {record['task']}. "
-                    f"Category: {record['category']}. "
-                    f"Original estimate: {record['estimated_days']} days. "
-                    f"Actual duration: {request.actual_days} days."
-                )
+            if record.get("memory_on", True):
+                try:
+                    store_memory(
+                        f"Completed prediction ID: {request.prediction_id}. "
+                        f"Task: {record['task']}. "
+                        f"Category: {record['category']}. "
+                        f"Original estimate: {record['estimated_days']} days. "
+                        f"Actual duration: {request.actual_days} days."
+                    )
 
-            except Exception as error:
-                record["actual_days"] = None
-                save_records(records)
+                except Exception as error:
+                    record["actual_days"] = None
+                    save_records(records)
 
-                raise HTTPException(
-                    status_code=502,
-                    detail=f"Hindsight retain failed: {error}"
-                )
+                    raise HTTPException(
+                        status_code=502,
+                        detail=f"Hindsight retain failed: {error}"
+                    )
 
             return {
                 "message": "Outcome recorded successfully",
