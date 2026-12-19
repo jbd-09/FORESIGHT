@@ -4,12 +4,23 @@ import uuid
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 
 from backend.models import PredictionRequest, OutcomeRequest
 from backend.forecast import calculate_forecast
 from backend.memory import store_memory, recall_memory, reflect_memory
 
+
 app = FastAPI(title="FORESIGHT API")
+
+# Allow the frontend to communicate with the backend.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 DATA_FILE = Path(__file__).resolve().parent.parent / "data" / "records.json"
 
@@ -47,7 +58,6 @@ def predict(request: PredictionRequest):
     memory_insight = None
 
     if request.memory_on:
-
         try:
             memories = recall_memory(
                 f"Recall my past experiences and completed predictions "
@@ -67,7 +77,7 @@ def predict(request: PredictionRequest):
                 detail=f"Hindsight memory operation failed: {error}"
             )
 
-        # Use exact completed records for numerical calculations.
+        # Use completed records of the same category.
         history = [
             record for record in records
             if record.get("category") == request.category
