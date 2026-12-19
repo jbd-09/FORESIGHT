@@ -1,0 +1,127 @@
+{
+    "dataset_summary": {
+        "training_records": 30,
+        "holdout_records": 10,
+        "total_records": 40,
+        "categories": [
+            "backend",
+            "data_analysis",
+            "documentation",
+            "frontend",
+            "testing"
+        ]
+    },
+    "original_estimate_metrics": {
+        "mae": 0.95,
+        "rmse": 0.9618,
+        "bias": -0.85
+    },
+    "adjusted_estimate_metrics": {
+        "mae": 0.348,
+        "rmse": 0.5979,
+        "bias": -0.314
+    },
+    "mae_improvement_percentage": 63.37,
+    "holdout_results": [
+        {
+            "prediction_id": "seed-holdout-001",
+            "task": "Build settings page",
+            "category": "frontend",
+            "original_estimate": 4,
+            "adjusted_estimate": 5.0,
+            "actual_days": 5,
+            "history_count": 6,
+            "adjusted": true
+        },
+        {
+            "prediction_id": "seed-holdout-002",
+            "task": "Improve mobile layout",
+            "category": "frontend",
+            "original_estimate": 3,
+            "adjusted_estimate": 3.75,
+            "actual_days": 4,
+            "history_count": 6,
+            "adjusted": true
+        },
+        {
+            "prediction_id": "seed-holdout-003",
+            "task": "Add reporting endpoint",
+            "category": "backend",
+            "original_estimate": 4,
+            "adjusted_estimate": 3.42,
+            "actual_days": 3.5,
+            "history_count": 6,
+            "adjusted": true
+        },
+        {
+            "prediction_id": "seed-holdout-004",
+            "task": "Optimize API performance",
+            "category": "backend",
+            "original_estimate": 5,
+            "adjusted_estimate": 4.27,
+            "actual_days": 6,
+            "history_count": 6,
+            "adjusted": true
+        },
+        {
+            "prediction_id": "seed-holdout-005",
+            "task": "Test complete user workflow",
+            "category": "testing",
+            "original_estimate": 4,
+            "adjusted_estimate": 5.0,
+            "actual_days": 5,
+            "history_count": 6,
+            "adjusted": true
+        },
+        {
+            "prediction_id": "seed-holdout-006",
+            "task": "Perform security testing",
+            "category": "testing",
+            "original_estimate": 3,
+            "adjusted_estimate": 3.75,
+            "actual_days": 4,
+            "history_count": 6,
+            "adjusted": true
+        },
+        {
+            "prediction_id": "seed-holdout-007",
+            "task": "Prepare deployment guide",
+            "category": "documentation",
+            "original_estimate": 3,
+            "adjusted_estimate": 3.68,
+            "actual_days": 4,
+            "history_count": 6,
+            "adjusted": true
+        },
+        {
+            "prediction_id": "seed-holdout-008",
+            "task": "Write testing documentation",
+            "category": "documentation",
+            "original_estimate": 2,
+            "adjusted_estimate": 2.45,
+            "actual_days": 3,
+            "history_count": 6,
+            "adjusted": true
+        },
+        {
+            "prediction_id": "seed-holdout-009",
+            "task": "Evaluate prediction accuracy",
+            "category": "data_analysis",
+            "original_estimate": 3,
+            "adjusted_estimate": 3.87,
+            "actual_days": 4,
+            "history_count": 6,
+            "adjusted": true
+        },
+        {
+            "prediction_id": "seed-holdout-010",
+            "task": "Prepare final evaluation results",
+            "category": "data_analysis",
+            "original_estimate": 4,
+            "adjusted_estimate": 5.17,
+            "actual_days": 5,
+            "history_count": 6,
+            "adjusted": true
+        }
+    ]
+}
