@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+.venv/
+
+# API credentials
+.env
+
+# Testing
+.pytest_cache/
